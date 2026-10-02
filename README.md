@@ -2,7 +2,6 @@
 
 A meal planning application built for the T-Bank Hackathon on 22 and 23 March 2025. The app combines a recipe catalogue with ingredient tracking and meal planning, delivered as a mobile client backed by a separate service.
 
-The whole solution lives in `vibecoders-solution-hackathon_tbank/`. The root of the repository only carries this file.
 
 ## Features
 
@@ -50,7 +49,7 @@ The backend reads its configuration from the environment:
 
 ```bash
 git clone https://github.com/glcskl/hackathontbankminsk.git
-cd hackathontbankminsk/vibecoders-solution-hackathon_tbank
+cd hackathontbankminsk
 npm install
 ```
 
@@ -87,19 +86,18 @@ npm run frontend:web
 ## Project structure
 
 ```
-vibecoders-solution-hackathon_tbank/
-  backend/
-    main.py        FastAPI application
-    models.py      SQLAlchemy models
-    schemas.py     Pydantic schemas
-    database.py    connection and session handling
-    db_init.py     schema creation
-    seed_data.py   demo data
-    Dockerfile
-  frontend/        Expo application
-  docker-compose.yml
+backend/
+  main.py        FastAPI application
+  models.py      SQLAlchemy models
+  schemas.py     Pydantic schemas
+  database.py    connection and session handling
+  db_init.py     schema creation
+  seed_data.py   demo data
   Dockerfile
-  package.json     orchestration scripts
+frontend/        Expo application
+docker-compose.yml
+Dockerfile
+package.json     orchestration scripts
 ```
 
 ## Available scripts
