@@ -1,130 +1,118 @@
-# VibeCoders Solution
+# hackathontbankminsk — meal planning app
 
-Мобильное приложение для управления рецептами, планирования меню и составления списков покупок.
+A meal planning application built for the T-Bank Hackathon on 22 and 23 March 2025. The app combines a recipe catalogue with ingredient tracking and meal planning, delivered as a mobile client backed by a separate service.
 
-## 🏗️ Архитектура проекта
+The whole solution lives in `vibecoders-solution-hackathon_tbank/`. The root of the repository only carries this file.
 
-Проект построен на микросервисной архитектуре с использованием Docker Compose для оркестрации сервисов.
+## Features
 
-### Компоненты системы
+- Recipe catalogue: browse recipes, view ingredients and steps, add new recipes
+- Ingredient management, including quantities and availability
+- Meal planning across days of the week
+- Shopping list derived from the planned meals
+- Mobile client written as a React Native application
+- Separate backend service with its own database schema
+- One-command local startup through Docker Compose
 
-1. **Frontend (React Native + Expo)**
-   - Мобильное приложение для iOS и Android
-   - Использует Expo для разработки и сборки
-   - TypeScript для типобезопасности
-   - Компонентная архитектура с разделением на UI и бизнес-логику
+## Tech stack
 
-2. **Backend (FastAPI + Python)**
-   - RESTful API на FastAPI
-   - SQLAlchemy ORM для работы с базой данных
-   - CORS middleware для работы с мобильным приложением
+| Layer | Technology |
+| --- | --- |
+| Mobile client | React Native with Expo |
+| Client libraries | expo, expo-image-picker, expo-asset, expo-status-bar, @expo/vector-icons |
+| Language | TypeScript |
+| Backend | FastAPI with Uvicorn |
+| Validation | Pydantic 2 |
+| ORM | SQLAlchemy 2 |
+| Database | PostgreSQL |
+| Configuration | python-dotenv |
+| Local infrastructure | Docker and Docker Compose |
 
-3. **База данных (PostgreSQL)**
-   - Реляционная база данных для хранения всех данных
-   - Автоматическая инициализация схемы при первом запуске
-   - Миграции через SQLAlchemy
+## Getting started
 
-### Технологический стек
+### Requirements
 
-**Frontend:**
-- React Native 0.81.5
-- Expo ~54.0.0
-- TypeScript
-- React 19.1.0
+- Node.js 20 or newer, for the mobile client
+- Python 3.11 or newer, for the backend
+- Docker, for the database and service orchestration
 
-**Backend:**
-- Python 3.x
-- FastAPI
-- SQLAlchemy
-- PostgreSQL 16
+### Environment variables
 
-**Инфраструктура:**
-- Docker & Docker Compose
-- PostgreSQL (контейнер)
+The backend reads its configuration from the environment:
 
-## 🚀 Быстрый старт
+| Variable | Required | Description |
+| --- | --- | --- |
+| `DATABASE_URL` | yes | PostgreSQL connection string |
+| `SECRET_KEY` | yes | Secret used to sign tokens |
+| `EXPO_PUBLIC_API_URL` | client | Base URL the client uses to reach the backend |
 
-### Предварительные требования
-
-- Docker и Docker Compose установлены
-- Git для клонирования репозитория
-
-### Запуск через Docker Compose
-
-Самый простой способ запустить весь проект:
+### Installation
 
 ```bash
-# Клонировать репозиторий
-git clone <repository-url>
-cd vibecoders-solution
-
-# Запустить все сервисы
-docker-compose up --build
-
-Сканировать qr в консоле через expo go.
+git clone https://github.com/glcskl/hackathontbankminsk.git
+cd hackathontbankminsk/vibecoders-solution-hackathon_tbank
+npm install
 ```
 
-### Автоматическое определение IP адреса
+### Running
 
-Для корректной работы Expo с мобильными устройствами необходимо правильно настроить IP адрес хоста.
+Start the full stack, including the database, with one command:
 
-**Ручная установка IP находится в docker-compose.yaml**
 ```bash
-    - EXPO_PUBLIC_API_URL=http://192.168.2.1:8000
-    - REACT_NATIVE_PACKAGER_HOSTNAME=192.168.2.1
+npm run docker:up
 ```
 
-### Доступ к сервисам
+Run the backend separately:
 
-После запуска сервисы будут доступны по следующим адресам:
-
-- **Backend API**: http://localhost:8000
-- **Expo Dev Server**: http://localhost:19000
-- **Metro Bundler**: http://localhost:8081
-- **PostgreSQL**: localhost:5432
-
-## 📁 Структура проекта
-
-```
-vibecoders-solution/
-├── backend/                 # Backend сервис (FastAPI)
-│   ├── main.py             # Основной файл приложения
-│   ├── models.py           # SQLAlchemy модели
-│   ├── schemas.py          # Pydantic схемы для валидации
-│   ├── database.py         # Настройка подключения к БД
-│   ├── seed_data.py        # Скрипт для заполнения тестовыми данными
-│   ├── requirements.txt    # Python зависимости
-│   └── Dockerfile          # Docker образ для backend
-│
-├── frontend/               # Frontend приложение (React Native)
-│   ├── App.tsx             # Главный компонент приложения
-│   ├── src/
-│   │   ├── components/     # React компоненты
-│   │   │   ├── RecipeCard.tsx
-│   │   │   ├── RecipeDetail.tsx
-│   │   │   ├── MonthlyMenu.tsx
-│   │   │   ├── IngredientsTab.tsx
-│   │   │   ├── ShoppingListTab.tsx
-│   │   │   └── ...
-│   │   ├── services/       # API клиенты
-│   │   │   └── api.ts
-│   │   ├── types/          # TypeScript типы
-│   │   │   └── index.ts
-│   │   └── constants/      # Константы
-│   │       └── colors.ts
-│   ├── package.json        # Node.js зависимости
-│   └── Dockerfile          # Docker образ для frontend
-│
-├── docker-compose.yml      # Конфигурация Docker Compose
-├── Dockerfile             # Docker образ для Expo
-└── README.md              # Документация
+```bash
+npm run backend:install
+npm run backend:start
 ```
 
-## 👥 Команда
+Run the mobile client:
 
-VibeCoders Solution - проект команды VibeCoders
-- Чуприс Матвей
-- Тышко Тимофей
-- Милашевский Захар
-- Токарь Глеб
-- Проскочилов Максим
+```bash
+npm run frontend:install
+npm run frontend:start
+```
+
+From the client you can also launch directly on a device or emulator:
+
+```bash
+npm run frontend:ios
+npm run frontend:android
+npm run frontend:web
+```
+
+## Project structure
+
+```
+vibecoders-solution-hackathon_tbank/
+  backend/
+    main.py        FastAPI application
+    models.py      SQLAlchemy models
+    schemas.py     Pydantic schemas
+    database.py    connection and session handling
+    db_init.py     schema creation
+    seed_data.py   demo data
+    Dockerfile
+  frontend/        Expo application
+  docker-compose.yml
+  Dockerfile
+  package.json     orchestration scripts
+```
+
+## Available scripts
+
+| Script | Purpose |
+| --- | --- |
+| `npm run docker:up` | starts the whole stack |
+| `npm run docker:down` | stops the stack |
+| `npm run docker:logs` | logs from every container |
+| `npm run docker:logs:backend` | backend logs only |
+| `npm run docker:logs:postgres` | database logs only |
+| `npm run docker:logs:expo` | client logs only |
+
+## Notes
+
+This is a hackathon project. It was produced under a fixed deadline and is not intended for production use.
