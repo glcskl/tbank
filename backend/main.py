@@ -24,10 +24,21 @@ app = FastAPI(
     version="1.0.0"
 )
 
-# CORS middleware для работы с Expo
+# CORS middleware для работы с Expo.
+# allow_credentials=True несовместим с wildcard: список origins задаётся
+# переменной CORS_ORIGINS (через запятую), по умолчанию — локальная разработка Expo.
+_cors_origins = [
+    origin.strip()
+    for origin in os.getenv(
+        "CORS_ORIGINS",
+        "http://localhost:8081,http://localhost:19006,http://localhost:3000",
+    ).split(",")
+    if origin.strip()
+]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # В продакшене указать конкретные домены
+    allow_origins=_cors_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -93,11 +104,7 @@ async def get_recipes(
     # Поиск по названию или ингредиентам
     if search:
         search_lower = search.lower()
-        # Поиск по названию
-        query = query.filter(
-            Recipe.title.ilike(f"%{search_lower}%")
-        )
-        # Или поиск по ингредиентам (через подзапрос)
+        # Поиск по названию или по ингредиентам (через подзапрос)
         ingredient_ids = db.query(Ingredient.recipe_id).filter(
             Ingredient.name.ilike(f"%{search_lower}%")
         ).distinct()
